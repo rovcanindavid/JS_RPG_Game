@@ -8,7 +8,8 @@
 -   [x] Prevent trees/rocks/bushes from intersecting each other
 -   [x] Add controls to UI for World
 - [] Player Character
--   [] Draw Character on the Screen
+
+-   [x] Draw Character on the Screen
 -   [] Point and Click controls
 -   [] Navigation (ignore obstacles)
 -   [] A* Algorithm

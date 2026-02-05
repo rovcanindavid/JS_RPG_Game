@@ -3,7 +3,7 @@
 ## Objective
 
 - Game Type: Isometric RPG
-- ARt Style: Low-poly Style
+- Art Style: Low-poly Style
 - Game Map: Grid-based movement
 
 ## Features

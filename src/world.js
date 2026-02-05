@@ -1,6 +1,24 @@
 import * as THREE from 'three';
 
-export class World extends THREE.Mesh {
+ function createGridTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024;
+        canvas.height = 1024;
+        const context = canvas.getContext('2d');
+
+        context.fillStyle = '#ffffff2f';
+        context.fillRect(0, 0, 1024, 1024);
+
+        context.strokeStyle = '#000000';
+        context.lineWidth = 4;
+        context.strokeRect(0, 0, 1024, 1024);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        return texture;
+    }
+
+    const gridTexture = createGridTexture();
+export class World extends THREE.Group {
     #objectMap = new Map();
 
     constructor(width, height) {
@@ -69,15 +87,22 @@ export class World extends THREE.Mesh {
     }
 
     createTerrain() {
+        gridTexture.repeat.set(this.width, this.height);
+        gridTexture.wrapS = THREE.RepeatWrapping;
+        gridTexture.wrapT = THREE.RepeatWrapping;
+        gridTexture.colorSpace = THREE.SRGBColorSpace;
+
+        const terrainMaterial = new THREE.MeshStandardMaterial({
+            map: gridTexture,
+            color: 0x028e00,
+        });
+
         if (this.terrain) {
             this.terrain.geometry.dispose();
             this.terrain.material.dispose();
             this.remove(this.terrain);
         }
 
-        const terrainMaterial = new THREE.MeshStandardMaterial({ 
-            color: 0x50a000,
-        });
 
         const terrainGeometry = new THREE.PlaneGeometry(
             this.width,
@@ -87,8 +112,8 @@ export class World extends THREE.Mesh {
         );
 
         this.terrain = new THREE.Mesh(terrainGeometry, terrainMaterial);
-        this.terrain.rotation.x = -Math.PI / 2;
-        this.terrain.position.set(this.width / 2, 0, this.height / 2);
+        this.terrain.name = 'Terrain';
+        this.terrain.position.set(this.width / 2, -0.05, this.height / 2);
         this.add(this.terrain);
     }
 
